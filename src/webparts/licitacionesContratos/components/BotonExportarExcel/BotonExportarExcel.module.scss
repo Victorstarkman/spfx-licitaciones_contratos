@@ -1,0 +1,75 @@
+.contenedor {
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.boton {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 36px;
+
+    padding: 8px 14px;
+
+    background-color: #edf5ef;
+    color: #217346;
+
+    border: 1px solid #b5d4c2;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+
+    &:hover:not(:disabled) {
+        background-color: #deeee4;
+        border-color: #217346;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #217346;
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+}
+
+.icono {
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 600;
+}
+
+.error {
+    color: #a4262c;
+
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+@container (max-width: 520px) {
+
+    .boton {
+        min-height: 44px;
+    }
+
+}

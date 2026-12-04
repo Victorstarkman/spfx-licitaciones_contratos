@@ -18,7 +18,7 @@ import { agruparContratos,obtenerOpcionesContratos } from '../utilidades/contrat
 import type { TFiltroSituacion } from './Vistas/ContratosVigentes/SelectorSituacion/ISelectorSituacionProps';
 import ModalSeguimiento from './Vistas/ContratosVigentes/ModalSeguimiento/ModalSeguimiento';
 import ModalMisSeguimientos from './Vistas/ContratosVigentes/ModalMisSeguimientos/ModalMisSeguimientos';
-
+import type { IParametroExcel } from '../exportacion/IConfiguracionExcel';
 //empieza la funcion
 const LicitacionesContratos =
 (props:ILicitacionesContratosProps): React.ReactElement => {
@@ -345,10 +345,54 @@ const licitacionesFiltradas = React.useMemo(() => {
 
     );
     const descripcionPeriodo =
-    vistaActiva === 'efectividad'
-        ? aniosSeleccionados.join(', ')
-        : periodoSeleccionado;
+        vistaActiva === 'efectividad'
+            ? aniosSeleccionados.join(', ')
+            : periodoSeleccionado;
+        
+    const parametrosExcel: IParametroExcel[] = [
 
+        {
+            nombre: 'Aplicación',
+
+            valor: 'Licitaciones y Contratos'
+        },
+
+        {
+            nombre: 'Empresa',
+
+            valor: empresaFiltrada?.nombre ??
+                (empresaSeleccionada || 'Todas las empresas')
+        },
+
+        {
+            nombre: 'Período',
+
+            valor: descripcionPeriodo ||
+                'Todos los períodos'
+        },
+
+        {
+            nombre: 'Tipo de servicio',
+
+            valor: servicioSeleccionado ||
+                'Todos los servicios'
+        },
+
+        {
+            nombre: 'Organismo',
+
+            valor: organismoSeleccionado ||
+                'Todos los organismos'
+        },
+
+        {
+            nombre: 'Texto de búsqueda',
+
+            valor: busqueda.trim() ||
+                'Sin búsqueda'
+        }
+
+    ];
     const descripcionFiltros = [
         busqueda &&`Busqueda: ${busqueda}`,
         empresaSeleccionada && `Empresa: ${empresaFiltrada?.nombre ?? empresaSeleccionada}`,
@@ -489,6 +533,7 @@ const licitacionesFiltradas = React.useMemo(() => {
                 licitaciones={licitacionesFiltradas}
                 descripcionFiltros={descripcionFiltros}
                 serieIPC={serieIPC}
+                parametrosExcel={parametrosExcel}
             />
         </section>
 
@@ -503,6 +548,7 @@ const licitacionesFiltradas = React.useMemo(() => {
             ].join('|')}
             licitaciones={licitacionesFiltradas}
             competidores={competidores}
+            parametrosExcel={parametrosExcel}
         />
     </>
 ) : (  vistaActiva === 'efectividad' ? (
@@ -514,6 +560,7 @@ const licitacionesFiltradas = React.useMemo(() => {
         aniosSeleccionados={aniosSeleccionados}
         onCambiarAnios={setAniosSeleccionados}
         indiceAnalisisIA={validacionIA.indice}
+        parametrosExcel={parametrosExcel}
         />
 ) : (
    <ContratosVigentes
@@ -531,6 +578,8 @@ const licitacionesFiltradas = React.useMemo(() => {
     onCambiarSituacion={setSituacionSeleccionada}
     contratosSeleccionados={contratosSeleccionados}
     setContratosSeleccionados={setContratosSeleccionados}
+    
+    parametrosExcel= {parametrosExcel}
 />
     ))}
     {vistaActiva === 'contratos' && modalSeguimientoAbierto && (

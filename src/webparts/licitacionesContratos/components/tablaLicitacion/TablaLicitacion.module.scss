@@ -123,3 +123,15 @@
     font-weight: 600;
     white-space: nowrap;
 }
+
+.accionesTabla {
+    display: flex;
+
+    justify-content: flex-end;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-bottom: 12px;
+}

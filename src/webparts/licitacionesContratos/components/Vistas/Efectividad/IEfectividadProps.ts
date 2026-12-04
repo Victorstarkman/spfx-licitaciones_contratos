@@ -1,6 +1,7 @@
 import type { IAntecedente } from '../../../modelos/IAntecedentes';
 import type { ICompetidor } from '../../../modelos/ICompetidor';
 import type { IAnalisisIA } from '../../../modelos/IAnalisis'
+import type { IParametroExcel} from '../../../exportacion/IConfiguracionExcel';
 
 export interface IEfectividadProps {
 
@@ -20,4 +21,6 @@ export interface IEfectividadProps {
     onCambiarAnios: (anios: number[]) => void;
     
     indiceAnalisisIA: Map<string, IAnalisisIA>;
+
+    parametrosExcel?: IParametroExcel[];
 }

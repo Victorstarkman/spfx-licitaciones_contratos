@@ -101,7 +101,25 @@ const ContratosVigentes = (
 
         });
     };
-//UI 
+    const parametrosExcel = [
+
+        ...(props.parametrosExcel ?? []),
+
+        {
+            nombre: 'Situación contractual',
+
+            valor:
+                situacionSeleccionada === 'vigente'
+                    ? 'Vigentes'
+                    : situacionSeleccionada === 'vencido'
+                        ? 'Vencidos'
+                        : situacionSeleccionada === 'sin_fecha_confirmada'
+                            ? 'Sin fecha confirmada'
+                            : 'Todos los contratos'
+        }
+
+    ];
+//UIx
     return (
      <section className={styles.contenedor}>
 
@@ -130,6 +148,7 @@ const ContratosVigentes = (
             competidores={props.competidores}
             contratosSeleccionados={contratosSeleccionados}
             onSeleccionarContrato={seleccionarContrato}
+            parametrosExcel= {parametrosExcel}
         />
     </section>
  );

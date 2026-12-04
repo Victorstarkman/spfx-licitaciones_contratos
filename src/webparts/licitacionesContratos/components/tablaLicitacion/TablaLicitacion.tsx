@@ -5,6 +5,8 @@ import {formatearFecha} from '../../utilidades/licitacionesUtilidades'
 import { obtenerNombresEmpresas } from '../../utilidades/licitacionesUtilidades';
 import { IAntecedente } from '../../modelos/IAntecedentes';
 import ModalDetalleLicitacion from '../ModalDetalleLicitacion/ModalDetalleLicitacion';
+import BotonExportarExcel from '../BotonExportarExcel/BotonExportarExcel';
+import type { IConfiguracionExcel } from '../../exportacion/IConfiguracionExcel';
 
 const TablaLicitaciones = (props:ITablaLicitacionesProps ):React.ReactElement =>{
     //estados
@@ -29,6 +31,116 @@ const TablaLicitaciones = (props:ITablaLicitacionesProps ):React.ReactElement =>
     const totalPaginas = Math.ceil (props.licitaciones.length / registrosPorPagina);
     const inicio = (paginaActual -1) * registrosPorPagina
     const fin = inicio + registrosPorPagina
+    // creacion de pagina de excel
+    const configuracionExcel:
+    IConfiguracionExcel<IAntecedente> = {
+
+        nombreArchivo: 
+             props.vistaOrigen === 'Efectividad'
+                ? 'Licitaciones_Efectividad_Detalle'
+                : 'Licitaciones_Procesos_y_Continuidad',
+
+        nombreHoja: 
+             props.vistaOrigen === 'Efectividad'
+                ? 'Detalle de efectividad'
+                : 'Procesos y continuidad',
+
+        titulo: 
+              props.vistaOrigen === 'Efectividad'
+                ? 'Detalle de antecedentes de efectividad'
+                : 'Cronología pública de licitaciones',
+        datos: licitacionesOrdenadas,
+
+        columnas: [
+
+            {
+                encabezado: 'Fecha',
+
+                ancho: 15,
+
+                obtenerValor: registro =>
+                    formatearFecha(registro.fecha)
+            },
+
+            {
+                encabezado: 'Organismo',
+
+                ancho: 45,
+
+                obtenerValor: registro =>
+                    registro.organismo
+            },
+
+            {
+                encabezado: 'Proceso',
+
+                ancho: 30,
+
+                obtenerValor: registro =>
+                    registro.numeroProceso
+            },
+
+            {
+                encabezado: 'Participantes',
+
+                ancho: 60,
+
+                obtenerValor: registro =>
+                    obtenerNombresEmpresas(
+                        registro.empresasParticipantesIds,
+                        empresasPorId
+                    ).join('; ') || '-'
+            },
+
+            {
+                encabezado: 'Adjudicatarios',
+
+                ancho: 60,
+
+                obtenerValor: registro =>
+                    obtenerNombresEmpresas(
+                        registro.adjudicatariosIds,
+                        empresasPorId
+                    ).join('; ') || '-'
+            },
+
+            {
+                encabezado: 'Resultado',
+
+                ancho: 30,
+
+                obtenerValor: registro =>
+                    registro.resultadoProceso
+            }
+
+        ],
+
+        parametros: [
+
+    ...(props.parametrosExcel ?? []),
+
+            {
+                nombre: 'Vista',
+
+                valor: props.vistaOrigen?? 'Explorar'
+            },
+
+            {
+                nombre: 'Alcance',
+
+               
+                valor: props.vistaOrigen ?? 'Explorar'
+            },
+
+            {
+                nombre: 'Ordenamiento',
+
+                valor: 'Fecha descendente'
+            }
+
+        ]
+
+    };
     // consultas disparadas por cambios de estado
     React.useEffect(()=>{
         if(licitacionSeleccionada){
@@ -47,7 +159,14 @@ const TablaLicitaciones = (props:ITablaLicitacionesProps ):React.ReactElement =>
                     competitivos originales.
                 </p>
             </p>
-            <div className={styles.contenedorTabla}>
+            <div className={styles.accionesTabla}>
+
+                <BotonExportarExcel
+                    configuracion={configuracionExcel}
+                />
+
+            </div>
+            <div className={styles.contenedorTabla}>   
                 <table className= {styles.tabla}>
                     <thead>
                         <tr>

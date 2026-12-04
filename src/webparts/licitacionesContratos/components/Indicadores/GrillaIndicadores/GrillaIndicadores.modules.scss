@@ -90,3 +90,16 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+.accionesExportacion {
+
+    grid-column: 1 / -1;
+
+    display: flex;
+
+    justify-content: flex-end;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+}

@@ -7,6 +7,7 @@ import type { IContrato } from '../../../modelos/IContratos';
 import type {
     TFiltroSituacion
 } from './SelectorSituacion/ISelectorSituacionProps';
+import { IParametroExcel } from '../../../exportacion/IConfiguracionExcel';
 
 export interface IContratosVigentesProps {
 
@@ -34,5 +35,5 @@ export interface IContratosVigentesProps {
 
     setContratosSeleccionados:
         React.Dispatch<React.SetStateAction<string[]>>;
-
+    parametrosExcel?: IParametroExcel[];
 }

@@ -18,6 +18,15 @@ import ModalDetalleLicitacion
 
 import styles from './TablaContratos.module.scss';
 
+import BotonExportarExcel
+    from '../../../BotonExportarExcel/BotonExportarExcel';
+
+import type { IConfiguracionExcel }
+    from '../../../../exportacion/IConfiguracionExcel';
+
+import type { IContrato }
+    from '../../../../modelos/IContratos';
+
 const TablaContratos = (
     props: ITablaContratosProps
 ): React.ReactElement => {
@@ -92,12 +101,115 @@ const TablaContratos = (
 
     }, [props.contratos]);
 
+    const situacionExcel =
+        props.parametrosExcel?.find(
+            parametro =>
+                parametro.nombre === 'Situación contractual'
+        )?.valor ?? 'Todos los contratos';
+
+        const sufijoArchivo =
+            situacionExcel.replace(/\s+/g, '_');
+
+    const configuracionExcel:
+        IConfiguracionExcel<IContrato> = {
+
+        nombreArchivo:
+                `Licitaciones_Contratos_${sufijoArchivo}`,
+
+        nombreHoja: 'Contratos',
+
+        titulo: 'Contratos y continuidad contractual',
+
+        datos: contratosOrdenados,
+
+        columnas: [
+
+            {
+                encabezado: 'Organismo',
+                ancho: 45,
+                obtenerValor: registro =>
+                    registro.organismo
+            },
+
+            {
+                encabezado: 'Proceso',
+                ancho: 30,
+                obtenerValor: registro =>
+                    registro.numeroProceso
+            },
+
+            {
+                encabezado: 'Proveedor',
+                ancho: 50,
+                obtenerValor: registro =>
+                    obtenerNombresEmpresas(
+                        registro.adjudicatariosIds,
+                        empresasPorId
+                    ).join('; ') || '-'
+            },
+
+            {
+                encabezado: 'Servicio',
+                ancho: 45,
+                obtenerValor: registro =>
+                    registro.tipoServicio.join(', ') ||
+                        'No informado'
+            },
+
+            {
+                encabezado: 'Fin actual',
+                ancho: 25,
+                obtenerValor: registro =>
+                    registro.fechaFin
+                        ? formatearFecha(registro.fechaFin)
+                        : 'Por verificar'
+            },
+
+            {
+                encabezado: 'Situación',
+                ancho: 25,
+                obtenerValor: registro =>
+                    registro.situacion === 'vigente'
+                        ? 'Vigente'
+                        : registro.situacion === 'vencido'
+                            ? 'Fin vencido'
+                            : 'Sin fecha confirmada'
+            }
+
+        ],
+
+        parametros: [
+
+            ...(props.parametrosExcel ?? []),
+
+            {
+                nombre: 'Vista',
+                valor: 'Contratos vigentes'
+            },
+
+            {
+                nombre: 'Ordenamiento',
+                valor: 'Fecha de finalización ascendente'
+            }
+
+        ]
+
+    };
+  
     // Renderizado
     return (
 
         <section className={styles.contenedor}>
 
             <div className={styles.contenedorTabla}>
+
+                <div className={styles.accionesTabla}>
+
+                    <BotonExportarExcel
+                        configuracion={configuracionExcel}
+                    />
+
+                </div>
 
                 <table className={styles.tabla}>
 

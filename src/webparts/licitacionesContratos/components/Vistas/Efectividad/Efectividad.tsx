@@ -125,6 +125,8 @@ const coberturaClasificacion =
                 <TablaLicitaciones
                     licitaciones={props.licitaciones}
                     competidores={props.competidores}
+                    parametrosExcel={props.parametrosExcel}
+                    vistaOrigen = "Efectividad"
                 />
 
             </>
